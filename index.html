@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브랜드 디자인 룩북 모음</title>
+<meta name="description" content="AI 슬라이드·디자인 실습에 참고할 유명 브랜드 디자인 시스템 314개를 찾아보고 원문으로 이동하는 교육용 안내 페이지">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c96442'/%3E%3Ccircle cx='24' cy='26' r='8' fill='%23fff'/%3E%3Ccircle cx='40' cy='26' r='8' fill='%23f6e7df'/%3E%3Ccircle cx='32' cy='40' r='8' fill='%23e5ecdf'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #faf9f5; --paper: #ffffff; --line: #e8e6dc;
+  --ink: #141413; --ink-2: #5e5d59; --ink-3: #8f8d86;
+  --a: #c96442; --a-soft: #f6e7df; --b: #5f7a52; --b-soft: #e5ecdf;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+  --serif: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1e1c; --paper: #2a2926; --line: #3a3934;
+    --ink: #f3f1ea; --ink-2: #c4c1b8; --ink-3: #8f8d86;
+    --a: #e08a6a; --a-soft: #3d2c24; --b: #9cb88e; --b-soft: #2c3528;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; word-break: keep-all; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 80px; }
+header h1 { font-family: var(--serif); font-size: clamp(28px, 4.4vw, 44px); letter-spacing: -.02em; line-height: 1.25; margin: 0; }
+header h1 small { display: block; font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--a); letter-spacing: 0; margin-bottom: 8px; }
+header p { color: var(--ink-2); margin: 12px 0 0; max-width: 760px; }
+.guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 8px; align-items: start; }
+.step { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.step b { display: flex; align-items: center; gap: 8px; font-size: 15.5px; }
+.step b i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--a); color: #fff; display: grid; place-items: center; font-size: 13px; }
+.step p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.prompt { margin-top: 8px; background: var(--b-soft); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--ink); position: relative; }
+.prompt button { position: absolute; top: 6px; right: 6px; }
+.tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 14px 0 12px; margin-top: 18px; border-bottom: 1px solid var(--line); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row + .row { margin-top: 10px; }
+input[type=search] { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 15px; padding: 10px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
+input[type=search]:focus { outline: none; border-color: var(--a); }
+.chip, button { font: inherit; font-size: 13.5px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink-2); cursor: pointer; }
+.chip[aria-pressed=true] { background: var(--a); border-color: var(--a); color: #fff; }
+.chip:hover { border-color: var(--a); }
+.label { font-size: 12.5px; color: var(--ink-3); margin-right: 2px; min-width: 32px; }
+.inds { flex-wrap: wrap; }
+.inds .chip { flex: none; }
+.count { font-size: 13.5px; color: var(--ink-2); margin: 16px 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.card { display: flex; flex-direction: column; text-decoration: none; background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.card:hover, .card:focus-visible { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 10px 24px -14px rgba(20,20,19,.4); outline: none; }
+.sw { height: 64px; background: var(--c); position: relative; }
+.sw code { position: absolute; right: 8px; bottom: 6px; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.85); color: #141413; }
+.body { padding: 10px 12px 12px; }
+.body b { display: block; font-size: 15px; line-height: 1.3; }
+.body span { display: block; font-size: 12.5px; color: var(--ink-2); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.tags em { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--a-soft); color: var(--ink-2); }
+.go { margin-top: auto; padding: 0 12px 10px; font-size: 12px; color: var(--a); }
+.empty { padding: 40px; text-align: center; color: var(--ink-3); }
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+footer a { color: var(--ink-2); }
+@media (max-width: 760px) {
+  .wrap { padding: 28px 16px 60px; }
+  .guide { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sw { height: 48px; }
+  .inds { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+  .inds .chip { flex: none; }
+  .tools { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><small>AI리터러시연구원 · 교육생 자료</small>브랜드 디자인 룩북 모음</h1>
+    <p>유명 브랜드 314곳의 디자인 시스템(색, 글꼴, 분위기)을 찾아보는 안내 페이지입니다. 산업과 지역으로 좁혀 보고, 카드를 누르면 오빠두엑셀 <b>브랜드 룩북</b> 원문이 새 창으로 열립니다.</p>
+  </header>
+
+  <section class="guide" aria-label="활용 방법">
+    <div class="step"><b><i>1</i>브랜드 고르기</b><p>보고서·발표 주제와 어울리는 산업이나 대표색으로 브랜드를 고릅니다.</p></div>
+    <div class="step"><b><i>2</i>원문에서 스타일 확인</b><p>카드를 눌러 원문에서 색 체계, 글꼴, 분위기 설명을 확인하고 필요한 부분을 복사합니다.</p></div>
+    <div class="step"><b><i>3</i>AI에 스타일 지시</b><p>복사한 내용을 프롬프트에 붙여 슬라이드·인포그래픽 디자인을 요청합니다.</p>
+      <div class="prompt" id="tpl">아래 브랜드 디자인 시스템의 색·글꼴·여백 규칙을 따라 [주제] 발표 슬라이드 5장을 만들어 줘. 로고와 상표는 쓰지 마. (원문에서 복사한 내용 붙여넣기)</div>
+      <button id="copyTpl" type="button" style="margin-top:8px">프롬프트 예시 복사</button>
+    </div>
+  </section>
+
+  <div class="tools">
+    <div class="row"><input type="search" id="q" placeholder="브랜드 이름 검색 (예: 토스, Notion, 포스코)" aria-label="브랜드 검색"></div>
+    <div class="row" id="regions"><span class="label">지역</span></div>
+    <div class="row" id="themes"><span class="label">테마</span></div>
+    <div class="row inds" id="inds"><span class="label">산업</span></div>
+  </div>
+
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <p>자료 출처: <a href="https://www.oppadu.com/ai/design-systems-site/" target="_blank" rel="noopener">오빠두엑셀 브랜드 룩북</a> (<a href="https://www.oppadu.com/resources/" target="_blank" rel="noopener">자료실</a>). 원 사이트 이용약관(제12조)은 자료의 재배포를 허용하지 않으므로, 이 페이지는 브랜드 이름·분류·대표색과 원문 링크만 모은 길잡이입니다. 상세 내용은 원문에서 확인하세요.</p>
+    <p>각 브랜드 이름과 로고는 해당 회사의 상표입니다. 교육 실습 참고용으로만 사용하세요.</p>
+    <p><a href="https://iksangyoo-sys.github.io/yes-profile/">← AI리터러시연구원 자료 모음으로</a></p>
+  </footer>
+</div>
+
+<script src="brands.js"></script>
+<script>
+(function () {
+  const SRC = 'https://www.oppadu.com/ai/design-systems-site/#/';
+  const REGION = { k: '한국', a: '아시아', w: '서양' };
+  const IND = { 'design-system': '디자인 시스템', productivity: '생산성', 'dev-tools': '개발 도구', fintech: '핀테크', ecommerce: '이커머스', enterprise: '엔터프라이즈', 'creative-tools': '크리에이티브 도구', consumer: '소비자', food: '식품', marketing: '마케팅', mobility: '모빌리티', ai: 'AI', media: '미디어', social: '소셜', infra: '인프라', lifestyle: '라이프스타일', gaming: '게이밍', telecom: '통신', manufacturing: '제조', public: '공공', recruitment: '채용', sports: '스포츠' };
+  const brands = window.BRANDS_RAW.trim().split('\n').map(l => {
+    const [slug, en, ko, r, ind, t, c] = l.split('|');
+    return { slug, en, ko, r, ind: ind.split(','), t, c: '#' + c, key: (en + ' ' + ko + ' ' + slug).toLowerCase() };
+  });
+  const state = { q: '', r: '', t: '', i: '' };
+  const $ = id => document.getElementById(id);
+
+  function chips(el, items, field) {
+    const all = [['', '전체'], ...items];
+    all.forEach(([v, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = label;
+      b.setAttribute('aria-pressed', v === '' ? 'true' : 'false');
+      b.onclick = () => {
+        state[field] = v;
+        el.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        render();
+      };
+      el.appendChild(b);
+    });
+  }
+  chips($('regions'), Object.entries(REGION), 'r');
+  chips($('themes'), [['l', '라이트'], ['d', '다크']], 't');
+  const counts = {};
+  brands.forEach(b => b.ind.forEach(i => counts[i] = (counts[i] || 0) + 1));
+  chips($('inds'), Object.keys(IND).filter(k => counts[k]).sort((a, b) => counts[b] - counts[a]).map(k => [k, IND[k] + ' ' + counts[k]]), 'i');
+
+  function esc(s) { return s.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m])); }
+
+  function render() {
+    const q = state.q.trim().toLowerCase();
+    const list = brands.filter(b =>
+      (!q || b.key.includes(q)) && (!state.r || b.r === state.r) &&
+      (!state.t || b.t.includes(state.t)) && (!state.i || b.ind.includes(state.i)));
+    $('count').textContent = list.length + '개 브랜드';
+    $('grid').innerHTML = list.length ? list.map(b => `
+      <a class="card" style="--c:${b.c}" href="${SRC}${encodeURIComponent(b.slug)}" target="_blank" rel="noopener" title="${esc(b.en)} 룩북 원문 열기">
+        <div class="sw"><code>${b.c}</code></div>
+        <div class="body"><b>${esc(b.ko || b.en)}</b><span>${esc(b.en)}</span>
+          <div class="tags"><em>${REGION[b.r]}</em>${b.ind.map(i => `<em>${IND[i] || i}</em>`).join('')}</div>
+        </div>
+        <div class="go">원문 보기 ↗</div>
+      </a>`).join('') : '<div class="empty">조건에 맞는 브랜드가 없습니다.</div>';
+  }
+  $('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+  $('copyTpl').onclick = async () => {
+    try { await navigator.clipboard.writeText($('tpl').textContent); $('copyTpl').textContent = '복사했습니다'; }
+    catch (e) { $('copyTpl').textContent = '직접 선택해 복사하세요'; }
+    setTimeout(() => $('copyTpl').textContent = '프롬프트 예시 복사', 1600);
+  };
+  render();
+})();
+</script>
+</body>
+</html>
