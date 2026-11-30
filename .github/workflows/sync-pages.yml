@@ -1,0 +1,15 @@
+# main에 올린 내용을 GitHub Pages가 배포하는 gh-pages 브랜치로 그대로 복사합니다.
+name: sync gh-pages
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push --force origin HEAD:gh-pages
