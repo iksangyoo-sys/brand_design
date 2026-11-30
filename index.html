@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>브랜드 디자인 룩북 모음</title>
-<meta name="description" content="AI 슬라이드·디자인 실습에 참고할 유명 브랜드 디자인 시스템 314개를 찾아보고 원문으로 이동하는 교육용 안내 페이지">
+<title>브랜드 디자인 룩북</title>
+<meta name="description" content="브랜드별 색상 팔레트, 서체, 분위기, 슬라이드 미리보기와 AI 프롬프트를 모은 교육용 디자인 룩북">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c96442'/%3E%3Ccircle cx='24' cy='26' r='8' fill='%23fff'/%3E%3Ccircle cx='40' cy='26' r='8' fill='%23f6e7df'/%3E%3Ccircle cx='32' cy='40' r='8' fill='%23e5ecdf'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;700&family=Jua&family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
 <style>
 :root {
   --bg: #faf9f5; --paper: #ffffff; --line: #e8e6dc;
   --ink: #141413; --ink-2: #5e5d59; --ink-3: #8f8d86;
   --a: #c96442; --a-soft: #f6e7df; --b: #5f7a52; --b-soft: #e5ecdf;
-  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --serif: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -23,144 +26,251 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; word-break: keep-all; }
-a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 80px; }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 40px 20px 80px; }
 header h1 { font-family: var(--serif); font-size: clamp(28px, 4.4vw, 44px); letter-spacing: -.02em; line-height: 1.25; margin: 0; }
 header h1 small { display: block; font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--a); letter-spacing: 0; margin-bottom: 8px; }
-header p { color: var(--ink-2); margin: 12px 0 0; max-width: 760px; }
-.guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 8px; align-items: start; }
-.step { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-.step b { display: flex; align-items: center; gap: 8px; font-size: 15.5px; }
-.step b i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--a); color: #fff; display: grid; place-items: center; font-size: 13px; }
-.step p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
-.prompt { margin-top: 8px; background: var(--b-soft); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--ink); position: relative; }
-.prompt button { position: absolute; top: 6px; right: 6px; }
+header p { color: var(--ink-2); margin: 12px 0 0; max-width: 780px; }
+.guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 6px; }
+.step { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.step b { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.step b i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--a); color: #fff; display: grid; place-items: center; font-size: 13px; flex: none; }
+.step p { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 14px 0 12px; margin-top: 18px; border-bottom: 1px solid var(--line); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .row + .row { margin-top: 10px; }
 input[type=search] { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 15px; padding: 10px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
 input[type=search]:focus { outline: none; border-color: var(--a); }
-.chip, button { font: inherit; font-size: 13.5px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink-2); cursor: pointer; }
+.chip { font-size: 13.5px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink-2); }
 .chip[aria-pressed=true] { background: var(--a); border-color: var(--a); color: #fff; }
 .chip:hover { border-color: var(--a); }
-.label { font-size: 12.5px; color: var(--ink-3); margin-right: 2px; min-width: 32px; }
-.inds { flex-wrap: wrap; }
-.inds .chip { flex: none; }
 .count { font-size: 13.5px; color: var(--ink-2); margin: 16px 0 10px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-.card { display: flex; flex-direction: column; text-decoration: none; background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
-.card:hover, .card:focus-visible { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 10px 24px -14px rgba(20,20,19,.4); outline: none; }
-.sw { height: 64px; background: var(--c); position: relative; }
-.sw code { position: absolute; right: 8px; bottom: 6px; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.85); color: #141413; }
-.body { padding: 10px 12px 12px; }
-.body b { display: block; font-size: 15px; line-height: 1.3; }
-.body span { display: block; font-size: 12.5px; color: var(--ink-2); }
-.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-.tags em { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--a-soft); color: var(--ink-2); }
-.go { margin-top: auto; padding: 0 12px 10px; font-size: 12px; color: var(--a); }
-.empty { padding: 40px; text-align: center; color: var(--ink-3); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; text-align: left; padding: 0; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.card:hover, .card:focus-visible { transform: translateY(-2px); border-color: var(--a); box-shadow: 0 12px 26px -16px rgba(20,20,19,.45); outline: none; }
+.card .pal { display: flex; height: 10px; width: 100%; }
+.card .pal span { flex: 1; }
+.card .pv { padding: 12px 12px 0; width: 100%; }
+.card .body { padding: 10px 14px 14px; }
+.card b { font-size: 16px; }
+.card small { color: var(--ink-3); font-size: 12.5px; margin-left: 4px; }
+.card .mood { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.card .mood em, .tag { font-style: normal; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--a-soft); color: var(--ink-2); }
+.tag.v { background: var(--b-soft); }
+
+/* 미니 슬라이드 */
+.sbox { container-type: inline-size; width: 100%; }
+.slide { --p:#000; --s:#888; --x:#f00; --g:#fff; --k:#000; --r:8px; aspect-ratio: 16/9; width: 100%; background: var(--g); color: var(--k); border-radius: 10px; border: 1px solid rgba(0,0,0,.08); padding: 4.5cqw 6cqw; display: flex; flex-direction: column; gap: 3cqw; overflow: hidden; justify-content: space-between; }
+.slide .t { display: flex; align-items: center; gap: 3cqw; }
+.slide .t i { width: 1.4cqw; height: 8cqw; background: var(--p); border-radius: 2px; flex: none; }
+.slide .t b { display: block; font-size: 5.6cqw; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.slide .t span { display: block; font-size: 3.1cqw; color: var(--s); font-weight: 500; margin-top: .6cqw; }
+.slide .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; }
+.slide .kpi { background: color-mix(in srgb, var(--s) 14%, transparent); border-radius: min(var(--r), 3cqw); padding: 2.2cqw 3cqw; }
+.slide .kpi span { display: block; font-size: 2.8cqw; color: var(--s); }
+.slide .kpi b { font-size: 5.4cqw; font-weight: 800; color: var(--p); line-height: 1.1; }
+.slide .kpi.hot b { color: var(--x); }
+.slide .bars { height: 13cqw; flex: none; display: flex; align-items: flex-end; gap: 2.4cqw; border-bottom: 1px solid color-mix(in srgb, var(--k) 20%, transparent); min-height: 0; }
+.slide .bars i { flex: 1; background: var(--s); opacity: .45; border-radius: min(var(--r), 1.4cqw) min(var(--r), 1.4cqw) 0 0; }
+.slide .bars i.p { background: var(--p); opacity: 1; }
+.slide .bars i.hot { background: var(--x); opacity: 1; }
+
+/* 상세 */
+dialog { width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: none; border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); }
+dialog::backdrop { background: rgba(20,20,19,.55); }
+.dh { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 24px 8px; }
+.dh h2 { margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.25; }
+.dh h2 small { font-family: var(--sans); font-size: 15px; color: var(--ink-3); font-weight: 500; margin-left: 6px; }
+.dh p { margin: 6px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.x { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font-size: 18px; }
+.db { padding: 8px 24px 26px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+.sec h3 { font-size: 13px; color: var(--ink-3); font-weight: 700; letter-spacing: .04em; margin: 18px 0 8px; }
+.sec h3:first-child { margin-top: 6px; }
+.sws { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.sw { border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); padding: 0; text-align: left; color: var(--ink); }
+.sw div { height: 56px; }
+.sw span { display: block; padding: 6px 8px 7px; font-size: 11.5px; line-height: 1.35; }
+.sw span b { display: block; font-size: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.sw:hover { border-color: var(--a); }
+.type { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.type .big { font-size: 26px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
+.type .sm { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.type dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0 0; font-size: 13px; font-family: var(--sans); }
+.type dt { color: var(--ink-3); }
+.type dd { margin: 0; }
+.rules { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.rules li + li { margin-top: 4px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.prompt { white-space: pre-wrap; background: var(--b-soft); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.6; max-height: 260px; overflow: auto; }
+.copy { margin-top: 8px; font-size: 14px; padding: 8px 16px; border-radius: 999px; border: none; background: var(--a); color: #fff; font-weight: 600; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 100; }
+.toast.on { opacity: 1; }
 footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
 footer a { color: var(--ink-2); }
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .wrap { padding: 28px 16px 60px; }
   .guide { grid-template-columns: 1fr; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .sw { height: 48px; }
-  .inds { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
-  .inds .chip { flex: none; }
+  .db { grid-template-columns: 1fr; padding: 4px 16px 22px; }
+  .dh { padding: 18px 16px 6px; }
+  .sws { grid-template-columns: repeat(3, 1fr); }
   .tools { position: static; }
+  .row.cats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .row.cats .chip { flex: none; }
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1><small>AI리터러시연구원 · 교육생 자료</small>브랜드 디자인 룩북 모음</h1>
-    <p>유명 브랜드 314곳의 디자인 시스템(색, 글꼴, 분위기)을 찾아보는 안내 페이지입니다. 산업과 지역으로 좁혀 보고, 카드를 누르면 오빠두엑셀 <b>브랜드 룩북</b> 원문이 새 창으로 열립니다.</p>
+    <h1><small>AI리터러시연구원 · 교육생 자료</small>브랜드 디자인 룩북</h1>
+    <p>잘 알려진 브랜드 스타일을 색 팔레트, 서체, 분위기, 슬라이드 미리보기로 정리했습니다. 마음에 드는 브랜드를 열어 HEX 코드를 복사하거나, 준비된 프롬프트를 AI에 붙여 넣어 보고서와 발표 자료를 그 스타일로 만들어 보세요.</p>
   </header>
 
   <section class="guide" aria-label="활용 방법">
-    <div class="step"><b><i>1</i>브랜드 고르기</b><p>보고서·발표 주제와 어울리는 산업이나 대표색으로 브랜드를 고릅니다.</p></div>
-    <div class="step"><b><i>2</i>원문에서 스타일 확인</b><p>카드를 눌러 원문에서 색 체계, 글꼴, 분위기 설명을 확인하고 필요한 부분을 복사합니다. 상세 가이드는 오빠두엑셀에 로그인하면 하루 1개를 무료로 열 수 있습니다.</p></div>
-    <div class="step"><b><i>3</i>AI에 스타일 지시</b><p>복사한 내용을 프롬프트에 붙여 슬라이드·인포그래픽 디자인을 요청합니다.</p>
-      <div class="prompt" id="tpl">아래 브랜드 디자인 시스템의 색·글꼴·여백 규칙을 따라 [주제] 발표 슬라이드 5장을 만들어 줘. 로고와 상표는 쓰지 마. (원문에서 복사한 내용 붙여넣기)</div>
-      <button id="copyTpl" type="button" style="margin-top:8px">프롬프트 예시 복사</button>
-    </div>
+    <div class="step"><b><i>1</i>분위기로 고르기</b><p>보고서 주제와 청중에 맞는 분위기(신뢰, 친근, 강렬 등)로 브랜드를 고릅니다.</p></div>
+    <div class="step"><b><i>2</i>색과 서체 가져오기</b><p>색 칸을 누르면 HEX 코드가 복사됩니다. PPT·엑셀 사용자 지정 색에 그대로 넣으세요.</p></div>
+    <div class="step"><b><i>3</i>프롬프트로 만들기</b><p>슬라이드, 1페이지 보고서, 엑셀 차트용 프롬프트를 복사해 [주제]만 바꿔 씁니다.</p></div>
   </section>
 
   <div class="tools">
-    <div class="row"><input type="search" id="q" placeholder="브랜드 이름 검색 (예: 토스, Notion, 포스코)" aria-label="브랜드 검색"></div>
-    <div class="row" id="regions"><span class="label">지역</span></div>
-    <div class="row" id="themes"><span class="label">테마</span></div>
-    <div class="row inds" id="inds"><span class="label">산업</span></div>
+    <div class="row"><input type="search" id="q" placeholder="브랜드나 분위기 검색 (예: 토스, 신뢰, 다크)" aria-label="검색"></div>
+    <div class="row cats" id="cats"></div>
   </div>
 
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
 
   <footer>
-    <p>각 브랜드 이름과 로고는 해당 회사의 상표입니다. 교육 실습 참고용으로만 사용하세요.</p>
+    <p>색과 서체는 공개된 브랜드 이미지를 참고해 교육용으로 정리한 값이며, 각 회사의 공식 가이드가 아닙니다. 브랜드 이름과 로고는 각 회사의 상표이므로 실습 자료에 로고는 넣지 마세요. '가상' 표시가 있는 브랜드는 실습용으로 만든 예시입니다.</p>
     <p><a href="https://iksangyoo-sys.github.io/yes-profile/">← AI리터러시연구원 자료 모음으로</a></p>
   </footer>
 </div>
 
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
 <script src="brands.js"></script>
 <script>
 (function () {
-  const SRC = 'https://www.oppadu.com/ai/design-systems-site/#/';
-  const REGION = { k: '한국', a: '아시아', w: '서양' };
-  const IND = { 'design-system': '디자인 시스템', productivity: '생산성', 'dev-tools': '개발 도구', fintech: '핀테크', ecommerce: '이커머스', enterprise: '엔터프라이즈', 'creative-tools': '크리에이티브 도구', consumer: '소비자', food: '식품', marketing: '마케팅', mobility: '모빌리티', ai: 'AI', media: '미디어', social: '소셜', infra: '인프라', lifestyle: '라이프스타일', gaming: '게이밍', telecom: '통신', manufacturing: '제조', public: '공공', recruitment: '채용', sports: '스포츠' };
+  const ROLES = ['주색', '보조색', '강조색', '배경색', '글자색'];
+  const USE = ['제목 강조·핵심 수치·주요 도형', '부제·보조 도형·비교 대상', '경고·포인트(한 장에 한 곳)', '슬라이드·보고서 바탕', '본문 글자'];
+  const FONTSTACK = { 'Pretendard': '"Pretendard", sans-serif', 'Pretendard Black': '"Pretendard", sans-serif', 'Noto Sans KR': '"Noto Sans KR", sans-serif', 'Noto Serif KR': '"Noto Serif KR", serif', '주아체': '"Jua", sans-serif', 'IBM Plex Sans KR': '"IBM Plex Sans KR", sans-serif', '나눔스퀘어': '"Pretendard", sans-serif', '맑은 고딕': '"Malgun Gothic", "Pretendard", sans-serif' };
   const brands = window.BRANDS_RAW.trim().split('\n').map(l => {
-    const [slug, en, ko, r, ind, t, c] = l.split('|');
-    return { slug, en, ko, r, ind: ind.split(','), t, c: '#' + c, key: (en + ' ' + ko + ' ' + slug).toLowerCase() };
+    const [id, ko, en, cat, mode, cols, fb, ff, mood, r, desc] = l.split('|');
+    const c = cols.split(',').map(h => '#' + h);
+    return { id, ko, en, cat, mode, c, fb, ff, mood: mood.split('·'), r: +r, desc, key: [ko, en, cat, mood, mode === 'd' ? '다크' : '라이트'].join(' ').toLowerCase() };
   });
-  const state = { q: '', r: '', t: '', i: '' };
   const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+  const state = { q: '', cat: '' };
 
-  function chips(el, items, field) {
-    const all = [['', '전체'], ...items];
-    all.forEach(([v, label]) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = label;
-      b.setAttribute('aria-pressed', v === '' ? 'true' : 'false');
-      b.onclick = () => {
-        state[field] = v;
-        el.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-        render();
-      };
-      el.appendChild(b);
-    });
+  function slide(b, title, sub) {
+    const [p, s, x, g, k] = b.c;
+    const font = FONTSTACK[b.ff] || 'inherit';
+    return `<div class="sbox"><div class="slide" style="--p:${p};--s:${s};--x:${x};--g:${g};--k:${k};--r:${Math.min(b.r, 24)}px;font-family:${esc(font)}">
+      <div class="t"><i></i><div><b>${esc(title)}</b><span>${esc(sub)}</span></div></div>
+      <div class="kpis"><div class="kpi"><span>매출</span><b>128억</b></div><div class="kpi"><span>성장률</span><b>+12%</b></div><div class="kpi hot"><span>불량률</span><b>3.4%</b></div></div>
+      <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i class="p" style="height:72%"></i><i style="height:60%"></i><i class="hot" style="height:88%"></i></div>
+    </div></div>`;
   }
-  chips($('regions'), Object.entries(REGION), 'r');
-  chips($('themes'), [['l', '라이트'], ['d', '다크']], 't');
-  const counts = {};
-  brands.forEach(b => b.ind.forEach(i => counts[i] = (counts[i] || 0) + 1));
-  chips($('inds'), Object.keys(IND).filter(k => counts[k]).sort((a, b) => counts[b] - counts[a]).map(k => [k, IND[k] + ' ' + counts[k]]), 'i');
 
-  function esc(s) { return s.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m])); }
+  const cats = ['', ...new Set(brands.map(b => b.cat))];
+  $('cats').innerHTML = cats.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === ''}">${c || '전체'} ${c ? brands.filter(b => b.cat === c).length : brands.length}</button>`).join('');
+  $('cats').addEventListener('click', e => {
+    const t = e.target.closest('.chip'); if (!t) return;
+    state.cat = t.dataset.c;
+    $('cats').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === t));
+    render();
+  });
+  $('q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
 
   function render() {
-    const q = state.q.trim().toLowerCase();
-    const list = brands.filter(b =>
-      (!q || b.key.includes(q)) && (!state.r || b.r === state.r) &&
-      (!state.t || b.t.includes(state.t)) && (!state.i || b.ind.includes(state.i)));
-    $('count').textContent = list.length + '개 브랜드';
-    $('grid').innerHTML = list.length ? list.map(b => `
-      <a class="card" style="--c:${b.c}" href="${SRC}${encodeURIComponent(b.slug)}" target="_blank" rel="noopener" title="${esc(b.en)} 룩북 원문 열기">
-        <div class="sw"><code>${b.c}</code></div>
-        <div class="body"><b>${esc(b.ko || b.en)}</b><span>${esc(b.en)}</span>
-          <div class="tags"><em>${REGION[b.r]}</em>${b.ind.map(i => `<em>${IND[i] || i}</em>`).join('')}</div>
+    const list = brands.filter(b => (!state.cat || b.cat === state.cat) && (!state.q || b.key.includes(state.q)));
+    $('count').textContent = list.length + '개 브랜드 · 카드를 누르면 팔레트와 프롬프트가 열립니다';
+    $('grid').innerHTML = list.map(b => `
+      <button class="card" type="button" data-id="${b.id}" aria-label="${esc(b.ko)} 디자인 보기">
+        <div class="pal">${b.c.map(h => `<span style="background:${h}"></span>`).join('')}</div>
+        <div class="pv">${slide(b, '3분기 실적 요약', b.ko + ' 스타일')}</div>
+        <div class="body"><b>${esc(b.ko)}</b><small>${esc(b.en)}</small>
+          <div class="mood"><span class="tag ${b.cat === '가상·예시' ? 'v' : ''}">${esc(b.cat)}</span>${b.mood.map(m => `<em>${esc(m)}</em>`).join('')}</div>
         </div>
-        <div class="go">원문 보기 ↗</div>
-      </a>`).join('') : '<div class="empty">조건에 맞는 브랜드가 없습니다.</div>';
+      </button>`).join('') || '<p style="color:var(--ink-3)">조건에 맞는 브랜드가 없습니다.</p>';
   }
-  $('q').addEventListener('input', e => { state.q = e.target.value; render(); });
-  $('copyTpl').onclick = async () => {
-    try { await navigator.clipboard.writeText($('tpl').textContent); $('copyTpl').textContent = '복사했습니다'; }
-    catch (e) { $('copyTpl').textContent = '직접 선택해 복사하세요'; }
-    setTimeout(() => $('copyTpl').textContent = '프롬프트 예시 복사', 1600);
-  };
+  $('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(c.dataset.id); });
+
+  function prompts(b) {
+    const pal = b.c.map((h, i) => `- ${ROLES[i]} ${h}: ${USE[i]}`).join('\n');
+    const base = `디자인 규칙 (${b.ko} 스타일 참고)
+색상:
+${pal}
+서체: 한글은 ${b.ff}, 제목은 굵게(700 이상), 본문은 보통 굵기
+분위기: ${b.mood.join(', ')}
+모양: 모서리 반경 ${b.r}px, ${b.mode === 'd' ? '어두운 배경' : '밝은 배경'}, 여백을 넉넉히
+주의: 브랜드 로고·상표·회사명은 넣지 말 것. 색은 위 5가지만 쓰고, 강조색은 한 장에 한 곳만 쓸 것.`;
+    return {
+      '발표 슬라이드': `[주제]에 대한 발표 슬라이드 6장을 만들어 줘. 청중은 [청중]이고, 장마다 한 줄 결론 제목을 먼저 쓰고 근거를 2~3개로 정리해 줘.\n\n${base}`,
+      '1페이지 보고서': `[주제]에 대한 1페이지 보고서를 HTML로 만들어 줘. 맨 위에 결론 한 문장, 그 아래 핵심 수치 3개 카드, 원인·대책 표, 다음 할 일 순서로 배치해 줘.\n\n${base}`,
+      '엑셀 차트': `엑셀에서 [데이터 설명] 차트를 만들려고 해. 아래 색 규칙에 맞춰 차트 종류, 계열별 색(HEX), 축·눈금선·데이터 레이블 서식을 단계별로 알려 줘. 가장 중요한 계열은 주색, 비교 계열은 보조색, 목표 미달 값만 강조색으로 표시해 줘.\n\n${base}`
+    };
+  }
+
+  function lum(h) { const v = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4)); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
+  function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+
+  function open(id) {
+    const b = brands.find(x => x.id === id); if (!b) return;
+    const ps = prompts(b); const first = Object.keys(ps)[0];
+    const font = FONTSTACK[b.ff] || 'inherit';
+    const cr = ratio(b.c[4], b.c[3]).toFixed(1), pr = ratio(b.c[0], b.c[3]);
+    const dlg = $('dlg');
+    dlg.innerHTML = `
+      <div class="dh"><div><h2 id="dTitle">${esc(b.ko)}<small>${esc(b.en)}</small></h2><p>${esc(b.desc)}</p></div>
+        <button class="x" type="button" aria-label="닫기" data-close>×</button></div>
+      <div class="db">
+        <div class="sec">
+          <h3>슬라이드 미리보기</h3>
+          ${slide(b, '불량률 30% 줄인 3가지 방법', '공정 개선 결과 보고 · ' + b.ko + ' 스타일')}
+          <h3>색 팔레트 <span style="font-weight:400">· 누르면 HEX 복사</span></h3>
+          <div class="sws">${b.c.map((h, i) => `<button class="sw" type="button" data-hex="${h}"><div style="background:${h}"></div><span><b>${h}</b>${ROLES[i]}</span></button>`).join('')}</div>
+          <h3>쓰는 규칙</h3>
+          <ul class="rules">
+            ${b.c.map((h, i) => `<li><b style="color:var(--ink)">${ROLES[i]}</b> ${USE[i]}</li>`).join('')}
+            <li>대비: 글자/배경 ${cr}:1, 주색/배경 ${pr.toFixed(1)}:1${pr < 3 ? ' (주색 위에 글자를 올리지 말고 도형·선에만 쓰세요)' : ''}</li>
+          </ul>
+        </div>
+        <div class="sec">
+          <h3>서체</h3>
+          <div class="type" style="font-family:${esc(font)}">
+            <div class="big">결론부터 말하겠습니다</div>
+            <div class="sm">본문은 짧은 문장으로, 숫자는 크게 보여 줍니다. 0123456789</div>
+            <dl><dt>실습용</dt><dd>${esc(b.ff)} (무료)</dd><dt>브랜드 서체</dt><dd>${esc(b.fb === '-' ? '공개 정보 없음' : b.fb)}</dd><dt>모서리</dt><dd>${b.r}px</dd><dt>분위기</dt><dd>${esc(b.mood.join(' · '))}</dd></dl>
+          </div>
+          <h3>AI 프롬프트</h3>
+          <div class="tabs">${Object.keys(ps).map(k => `<button class="chip" type="button" data-tab="${k}" aria-pressed="${k === first}">${k}</button>`).join('')}</div>
+          <div class="prompt" id="pText">${esc(ps[first])}</div>
+          <button class="copy" type="button" data-copyp>프롬프트 복사</button>
+        </div>
+      </div>`;
+    dlg.onclick = e => {
+      if (e.target === dlg || e.target.closest('[data-close]')) return dlg.close();
+      const sw = e.target.closest('[data-hex]'); if (sw) return copy(sw.dataset.hex, sw.dataset.hex + ' 복사했습니다');
+      const tab = e.target.closest('[data-tab]');
+      if (tab) { dlg.querySelectorAll('[data-tab]').forEach(t => t.setAttribute('aria-pressed', t === tab)); $('pText').textContent = ps[tab.dataset.tab]; return; }
+      if (e.target.closest('[data-copyp]')) copy($('pText').textContent, '프롬프트를 복사했습니다');
+    };
+    dlg.showModal();
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  $('dlg').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
+
+  let tt;
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); } catch (e) { msg = '복사가 막혔습니다. 직접 선택해 복사하세요'; }
+    const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1500);
+  }
+
   render();
+  if (location.hash.length > 1) open(location.hash.slice(1));
 })();
 </script>
 </body>
