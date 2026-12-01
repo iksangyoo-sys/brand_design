@@ -45,17 +45,21 @@ input[type=search]:focus { outline: none; border-color: var(--a); }
 .chip[aria-pressed=true] { background: var(--a); border-color: var(--a); color: #fff; }
 .chip:hover { border-color: var(--a); }
 .count { font-size: 13.5px; color: var(--ink-2); margin: 16px 0 10px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-.card { display: flex; flex-direction: column; text-align: left; padding: 0; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
-.card:hover, .card:focus-visible { transform: translateY(-2px); border-color: var(--a); box-shadow: 0 12px 26px -16px rgba(20,20,19,.45); outline: none; }
-.card .pal { display: flex; height: 10px; width: 100%; }
-.card .pal span { flex: 1; }
-.card .pv { padding: 12px 12px 0; width: 100%; }
-.card .body { padding: 10px 14px 14px; }
-.card b { font-size: 16px; }
-.card small { color: var(--ink-3); font-size: 12.5px; margin-left: 4px; }
-.card .mood { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.card .mood em, .tag { font-style: normal; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--a-soft); color: var(--ink-2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.card { display: flex; align-items: center; gap: 12px; text-align: left; padding: 8px 12px 8px 8px; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color .15s, box-shadow .15s; min-width: 0; }
+.card:hover, .card:focus-visible { border-color: var(--a); box-shadow: 0 8px 18px -14px rgba(20,20,19,.45); outline: none; }
+.card .lg { flex: none; width: 76px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 6px 5px; border: 1px solid rgba(0,0,0,.06); }
+.card .lg svg { width: 100%; height: 100%; display: block; }
+.card .lg .wm { font-family: "Pretendard", sans-serif; font-size: var(--wf, 13px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; text-align: center; overflow-wrap: break-word; }
+.card .mood { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.card .body { flex: 1; min-width: 0; }
+.card .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card b { font-size: 15px; }
+.card small { color: var(--ink-3); font-size: 12px; margin-left: 4px; }
+.card .mood { display: flex; flex-wrap: nowrap; gap: 4px; margin-top: 4px; overflow: hidden; }
+.card .mood em, .tag { flex: none; font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--a-soft); color: var(--ink-2); }
+.card .pal { flex: none; display: grid; grid-template-columns: repeat(5, 9px); gap: 3px; }
+.card .pal span { width: 9px; height: 26px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 .tag.v { background: var(--b-soft); }
 
 /* 미니 슬라이드 */
@@ -171,7 +175,9 @@ footer a { color: var(--ink-2); }
     const L = LOGOS[b.id];
     if (L && L.d) return `<svg data-fit viewBox="${L.v}" role="img" aria-label="${esc(b.en)} 로고"><path fill="${ink}" d="${L.d}"/></svg>`;
     if (L && L.b) return `<svg viewBox="${L.v}" role="img" aria-label="${esc(b.en)} 로고">${L.b}</svg>`;
-    return `<span class="wm" style="color:${ink}" role="img" aria-label="${esc(b.en)} 로고">${esc(b.en.replace(/\s*\(.*\)$/, ''))}</span>`;
+    const name = b.en.replace(/\s*\(.*\)$/, '');
+    const fs = name.length <= 6 ? 14 : name.length <= 9 ? 11 : 10;
+    return `<span class="wm" style="color:${ink};--wf:${fs}px" role="img" aria-label="${esc(b.en)} 로고">${esc(name)}</span>`;
   }
 
   // 정사각 아이콘 틀 안의 가로형 로고가 작게 보이지 않도록 실제 모양에 맞춰 틀을 줄입니다.
@@ -203,14 +209,14 @@ footer a { color: var(--ink-2); }
 
   function render() {
     const list = brands.filter(b => (!state.cat || b.cat === state.cat) && (!state.q || b.key.includes(state.q)));
-    $('count').textContent = list.length + '개 브랜드 · 카드를 누르면 팔레트와 프롬프트가 열립니다';
+    $('count').textContent = list.length + '개 브랜드 · 눌러서 팔레트·미리보기·프롬프트 보기';
     $('grid').innerHTML = list.map(b => `
       <button class="card" type="button" data-id="${b.id}" aria-label="${esc(b.ko)} 디자인 보기">
-        <div class="pal">${b.c.map(h => `<span style="background:${h}"></span>`).join('')}</div>
-        <div class="pv">${slide(b, b.ko, '')}</div>
-        <div class="body"><b>${esc(b.ko)}</b><small>${esc(b.en)}</small>
+        <div class="lg" style="background:${b.c[3]}">${logo(b)}</div>
+        <div class="body"><div class="nm"><b>${esc(b.ko)}</b>${b.en.toLowerCase() === b.ko.toLowerCase() ? '' : `<small>${esc(b.en)}</small>`}</div>
           <div class="mood"><span class="tag ${b.cat === '가상·예시' ? 'v' : ''}">${esc(b.cat)}</span>${b.mood.map(m => `<em>${esc(m)}</em>`).join('')}</div>
         </div>
+        <div class="pal" aria-hidden="true">${b.c.map(h => `<span style="background:${h}"></span>`).join('')}</div>
       </button>`).join('') || '<p style="color:var(--ink-3)">조건에 맞는 브랜드가 없습니다.</p>';
     fitLogos($('grid'));
   }
