@@ -69,12 +69,7 @@ input[type=search]:focus { outline: none; border-color: var(--a); }
 .slide .t i { width: 1.4cqw; height: 8cqw; background: var(--p); border-radius: 2px; flex: none; }
 .slide .t b { display: block; font-size: 5.6cqw; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
 .slide .t span { display: block; font-size: 3.1cqw; color: var(--s); font-weight: 500; margin-top: .6cqw; }
-.slide .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; }
-.slide .kpi { background: color-mix(in srgb, var(--s) 14%, transparent); border-radius: min(var(--r), 3cqw); padding: 2.2cqw 3cqw; }
-.slide .kpi span { display: block; font-size: 2.8cqw; color: var(--s); }
-.slide .kpi b { font-size: 5.4cqw; font-weight: 800; color: var(--p); line-height: 1.1; }
-.slide .kpi.hot b { color: var(--x); }
-.slide .logo { height: 13cqw; flex: none; display: flex; align-items: center; justify-content: center; border-top: 1px solid color-mix(in srgb, var(--k) 14%, transparent); padding-top: 2.4cqw; min-height: 0; }
+.slide .logo { height: 22cqw; flex: none; display: flex; align-items: center; justify-content: center; min-height: 0; }
 .slide .logo svg { height: 100%; width: auto; max-width: 78%; display: block; }
 .slide .logo .wm { font-family: "Pretendard", sans-serif; font-size: 7.4cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
 
@@ -192,7 +187,6 @@ footer a { color: var(--ink-2); }
     const font = FONTSTACK[b.ff] || 'inherit';
     return `<div class="sbox"><div class="slide" style="--p:${p};--s:${s};--x:${x};--g:${g};--k:${k};--r:${Math.min(b.r, 24)}px;font-family:${esc(font)}">
       <div class="t"><i></i><div><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div></div>
-      <div class="kpis"><div class="kpi"><span>매출</span><b>128억</b></div><div class="kpi"><span>성장률</span><b>+12%</b></div><div class="kpi hot"><span>불량률</span><b>3.4%</b></div></div>
       <div class="logo">${logo(b)}</div>
     </div></div>`;
   }
