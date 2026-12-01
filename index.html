@@ -192,8 +192,10 @@ footer a { color: var(--ink-2); }
   }
 
   const cats = ['', ...new Set(brands.map(b => b.cat))];
-  // 우리 연구원 스타일을 목록 맨 앞에 보여 줍니다(분류 버튼 순서는 그대로).
-  brands.sort((x, y) => (y.id === 'literacy') - (x.id === 'literacy'));
+  // 목록 순서: 아래 브랜드를 먼저, 나머지는 분류 순서대로 묶고 분류 안에서는 가나다순(가상 예시는 맨 뒤).
+  const PIN = ['literacy', 'posco', 'samsung', 'sk', 'hyundai', 'lg', 'google', 'microsoft', 'apple'];
+  const rank = b => { const i = PIN.indexOf(b.id); return i < 0 ? PIN.length : i; };
+  brands.sort((x, y) => rank(x) - rank(y) || cats.indexOf(x.cat) - cats.indexOf(y.cat) || x.ko.localeCompare(y.ko, 'ko'));
   $('cats').innerHTML = cats.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === ''}">${c || '전체'} ${c ? brands.filter(b => b.cat === c).length : brands.length}</button>`).join('');
   $('cats').addEventListener('click', e => {
     const t = e.target.closest('.chip'); if (!t) return;
