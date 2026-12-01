@@ -198,6 +198,8 @@ footer a { color: var(--ink-2); }
   }
 
   const cats = ['', ...new Set(brands.map(b => b.cat))];
+  // 우리 연구원 스타일을 목록 맨 앞에 보여 줍니다(분류 버튼 순서는 그대로).
+  brands.sort((x, y) => (y.id === 'literacy') - (x.id === 'literacy'));
   $('cats').innerHTML = cats.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === ''}">${c || '전체'} ${c ? brands.filter(b => b.cat === c).length : brands.length}</button>`).join('');
   $('cats').addEventListener('click', e => {
     const t = e.target.closest('.chip'); if (!t) return;
