@@ -100,6 +100,7 @@ dialog::backdrop { background: rgba(20,20,19,.55); }
 .rules li + li { margin-top: 4px; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
 .prompt { white-space: pre-wrap; background: var(--b-soft); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.6; max-height: 260px; overflow: auto; }
+.copy.ghost { background: var(--paper); color: var(--a); box-shadow: inset 0 0 0 1.5px var(--a); margin-left: 6px; }
 .copy { margin-top: 8px; font-size: 14px; padding: 8px 16px; border-radius: 999px; border: none; background: var(--a); color: #fff; font-weight: 600; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 100; }
 .toast.on { opacity: 1; }
@@ -270,7 +271,7 @@ ${pal}
           <h3>AI 프롬프트</h3>
           <div class="tabs">${Object.keys(ps).map(k => `<button class="chip" type="button" data-tab="${k}" aria-pressed="${k === first}">${k}</button>`).join('')}</div>
           <div class="prompt" id="pText">${esc(ps[first])}</div>
-          <button class="copy" type="button" data-copyp>프롬프트 복사</button>
+          <button class="copy" type="button" data-copyp>프롬프트 복사</button><button class="copy ghost" type="button" data-md>MD 파일 다운로드</button>
         </div>
       </div>`;
     dlg.onclick = e => {
@@ -279,12 +280,34 @@ ${pal}
       const tab = e.target.closest('[data-tab]');
       if (tab) { dlg.querySelectorAll('[data-tab]').forEach(t => t.setAttribute('aria-pressed', t === tab)); $('pText').textContent = ps[tab.dataset.tab]; return; }
       if (e.target.closest('[data-copyp]')) copy($('pText').textContent, '프롬프트를 복사했습니다');
+      if (e.target.closest('[data-md]')) download(b, ps);
     };
     dlg.showModal();
     fitLogos(dlg);
     try { history.replaceState(null, '', '#' + id); } catch (e) {}
   }
   $('dlg').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
+
+  // 상세 창 내용을 Markdown 한 파일로 내려받습니다(팔레트·서체·프롬프트 3종).
+  function download(b, ps) {
+    const md = [
+      `# ${b.ko} (${b.en}) 디자인 프롬프트`, '',
+      `> ${b.desc}`, '',
+      '## 색 팔레트', '', '| 역할 | HEX | 쓰는 곳 |', '|---|---|---|',
+      ...b.c.map((h, i) => `| ${ROLES[i]} | \`${h}\` | ${USE[i]} |`), '',
+      '## 서체·모양', '',
+      `- 실습용 서체: ${b.ff} (무료)`,
+      `- 브랜드 서체: ${b.fb === '-' ? '공개 정보 없음' : b.fb}`,
+      `- 모서리: ${b.r}px · ${b.mode === 'd' ? '어두운 배경' : '밝은 배경'}`,
+      `- 분위기: ${b.mood.join(', ')}`, '',
+      ...Object.entries(ps).flatMap(([k, v]) => [`## AI 프롬프트: ${k}`, '', '```text', v, '```', '']),
+      '---', '색과 서체는 공개된 브랜드 이미지를 참고해 교육용으로 정리한 값이며 각 회사의 공식 가이드가 아닙니다.', ''
+    ].join('\n');
+    const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = `${b.id}_design_prompt.md`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const t = $('toast'); t.textContent = 'MD 파일을 내려받았습니다'; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1500);
+  }
 
   let tt;
   async function copy(text, msg) {
