@@ -39,6 +39,16 @@ microsoft|마이크로소프트|Microsoft|생산성|l|0078D4,7FBA00,FFB900,F3F2F
 slack|슬랙|Slack|생산성|l|4A154B,36C5F0,ECB22E,F8F8F8,1D1C1D|-|Pretendard|협업·명랑·대화|8|짙은 가지색 바탕 위에 밝은 네 가지 색으로 협업의 활기를 표현합니다.
 figma|피그마|Figma|생산성|l|A259FF,1ABCFE,F24E1E,F5F5F5,1E1E1E|-|Pretendard|창작·실험·다채|8|다섯 가지 밝은 색을 도형 단위로 써서 창작의 즐거움을 보여 줍니다.
 duolingo|듀오링고|Duolingo|교육|l|58CC02,1CB0F6,FF4B4B,FFFFFF,4B4B4B|Feather Bold|Pretendard|학습·유쾌·게임|16|밝은 초록과 두꺼운 둥근 버튼으로 공부를 게임처럼 느끼게 합니다.
+vercel|버셀|Vercel|개발·클라우드|d|FFFFFF,A1A1A1,0070F3,000000,EDEDED|Geist(무료)|Pretendard|미니멀·흑백·개발자|8|검정 바탕에 흰 글자, 얇은 테두리만으로 군더더기 없는 개발 도구 느낌을 줍니다.
+github|깃허브|GitHub|개발·클라우드|l|24292F,57606A,1F883D,F6F8FA,1F2328|Mona Sans(무료)|Pretendard|개발·협업·체계|6|회색 정보 구조에 초록 버튼 하나로 행동을 이끄는 Primer 디자인 시스템입니다.
+supabase|수파베이스|Supabase|개발·클라우드|d|3ECF8E,8F8F8F,F5A623,1C1C1C,EDEDED|-|Pretendard|오픈소스·다크·활기|6|어두운 바탕에 에메랄드빛 초록으로 오픈소스 개발 도구의 활기를 보여 줍니다.
+atlassian|아틀라시안|Atlassian|생산성|l|0052CC,42526E,FF5630,F4F5F7,172B4D|Charlie Sans|Pretendard|협업·체계·명료|4|파랑 중심의 차분한 색과 촘촘한 간격 규칙으로 업무 도구의 질서를 만듭니다.
+dropbox|드롭박스|Dropbox|생산성|l|0061FE,1E1919,FF8C19,F7F5F2,1E1919|Sharp Grotesk|Pretendard|창작·대담·여백|4|선명한 파랑과 미색 배경, 큰 글자로 창작 도구다운 대담함을 줍니다.
+adobe|어도비|Adobe|생산성|l|EB1000,2C2C2C,1473E6,F5F5F5,222222|Adobe Clean|Pretendard|창작·전문·강렬|4|빨강 하나를 상징색으로 쓰고 회색 단계로 정돈하는 Spectrum 디자인 시스템입니다.
+salesforce|세일즈포스|Salesforce|생산성|l|00A1E0,032D60,FE9339,F3F3F3,181818|Salesforce Sans|Pretendard|신뢰·친근·엔터프라이즈|4|하늘색과 남색으로 친근한 기업용 서비스를 표현하는 Lightning 디자인 시스템입니다.
+shopify|쇼피파이|Shopify|커머스·생활|l|008060,5C5F62,FFC453,F6F6F7,202223|-|Pretendard|상점·성장·실용|8|초록 하나와 회색 정보 구조로 판매자가 쓰기 쉬운 화면을 만드는 Polaris 디자인 시스템입니다.
+mailchimp|메일침프|Mailchimp|플랫폼|l|FFE01B,241C15,007C89,F6F6F4,241C15|Means|Pretendard|유쾌·일러스트·친근|8|노랑과 짙은 갈색, 손그림 일러스트로 마케팅 도구에 유머를 더합니다.
+discord|디스코드|Discord|미디어|d|5865F2,B5BAC1,23A55A,313338,F2F3F5|gg sans|Pretendard|커뮤니티·게임·친근|8|어두운 회청색 바탕에 보랏빛 파랑으로 게임 커뮤니티의 친근함을 표현합니다.
 literacy|AI리터러시연구원|AI Literacy Institute|가상·예시|l|C96442,5F7A52,B98A6C,FAF9F5,141413|-|Noto Serif KR|인문·실용·따뜻|16|우리 연구원 자료 모음에 쓰는 테라코타·올리브 조합입니다.
 greencell|그린셀(가상)|GreenCell|가상·예시|l|0E7C66,1F3A5F,F2B705,F4F7F6,14213D|-|Pretendard|친환경·기술·성장|8|이차전지 소재 회사를 가정한 예시로, 초록·남색에 노랑 포인트를 씁니다.
 hanbit|한빛제조(가상)|Hanbit Manufacturing|가상·예시|l|1F4E79,7F8C8D,E67E22,F2F4F5,1B1B1B|-|Pretendard|안전·정확·현장|4|제조 현장 보고서를 가정한 예시로, 남색 기본에 주황을 경고색으로 씁니다.
