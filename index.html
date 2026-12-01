@@ -70,10 +70,9 @@ input[type=search]:focus { outline: none; border-color: var(--a); }
 .slide .kpi span { display: block; font-size: 2.8cqw; color: var(--s); }
 .slide .kpi b { font-size: 5.4cqw; font-weight: 800; color: var(--p); line-height: 1.1; }
 .slide .kpi.hot b { color: var(--x); }
-.slide .bars { height: 13cqw; flex: none; display: flex; align-items: flex-end; gap: 2.4cqw; border-bottom: 1px solid color-mix(in srgb, var(--k) 20%, transparent); min-height: 0; }
-.slide .bars i { flex: 1; background: var(--s); opacity: .45; border-radius: min(var(--r), 1.4cqw) min(var(--r), 1.4cqw) 0 0; }
-.slide .bars i.p { background: var(--p); opacity: 1; }
-.slide .bars i.hot { background: var(--x); opacity: 1; }
+.slide .logo { height: 13cqw; flex: none; display: flex; align-items: center; justify-content: center; border-top: 1px solid color-mix(in srgb, var(--k) 14%, transparent); padding-top: 2.4cqw; min-height: 0; }
+.slide .logo svg { height: 100%; width: auto; max-width: 78%; display: block; }
+.slide .logo .wm { font-family: "Pretendard", sans-serif; font-size: 7.4cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
 
 /* 상세 */
 dialog { width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: none; border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); }
@@ -150,6 +149,7 @@ footer a { color: var(--ink-2); }
 <div class="toast" id="toast" role="status"></div>
 
 <script src="brands.js"></script>
+<script src="logos.js"></script>
 <script>
 (function () {
   const ROLES = ['주색', '보조색', '강조색', '배경색', '글자색'];
@@ -164,13 +164,30 @@ footer a { color: var(--ink-2); }
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
   const state = { q: '', cat: '' };
 
+  const LOGOS = window.BRAND_LOGOS || {};
+  function logo(b) {
+    const [p, , , g, k] = b.c;
+    const ink = ratio(p, g) >= 2 ? p : k;
+    const L = LOGOS[b.id];
+    if (L && L.d) return `<svg data-fit viewBox="${L.v}" role="img" aria-label="${esc(b.en)} 로고"><path fill="${ink}" d="${L.d}"/></svg>`;
+    if (L && L.b) return `<svg viewBox="${L.v}" role="img" aria-label="${esc(b.en)} 로고">${L.b}</svg>`;
+    return `<span class="wm" style="color:${ink}" role="img" aria-label="${esc(b.en)} 로고">${esc(b.en.replace(/\s*\(.*\)$/, ''))}</span>`;
+  }
+
+  // 정사각 아이콘 틀 안의 가로형 로고가 작게 보이지 않도록 실제 모양에 맞춰 틀을 줄입니다.
+  function fitLogos(root) {
+    root.querySelectorAll('svg[data-fit]').forEach(svg => {
+      try { const r = svg.firstElementChild.getBBox(); if (r.width && r.height) svg.setAttribute('viewBox', `${r.x} ${r.y} ${r.width} ${r.height}`); svg.removeAttribute('data-fit'); } catch (e) {}
+    });
+  }
+
   function slide(b, title, sub) {
     const [p, s, x, g, k] = b.c;
     const font = FONTSTACK[b.ff] || 'inherit';
     return `<div class="sbox"><div class="slide" style="--p:${p};--s:${s};--x:${x};--g:${g};--k:${k};--r:${Math.min(b.r, 24)}px;font-family:${esc(font)}">
-      <div class="t"><i></i><div><b>${esc(title)}</b><span>${esc(sub)}</span></div></div>
+      <div class="t"><i></i><div><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div></div>
       <div class="kpis"><div class="kpi"><span>매출</span><b>128억</b></div><div class="kpi"><span>성장률</span><b>+12%</b></div><div class="kpi hot"><span>불량률</span><b>3.4%</b></div></div>
-      <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i class="p" style="height:72%"></i><i style="height:60%"></i><i class="hot" style="height:88%"></i></div>
+      <div class="logo">${logo(b)}</div>
     </div></div>`;
   }
 
@@ -190,11 +207,12 @@ footer a { color: var(--ink-2); }
     $('grid').innerHTML = list.map(b => `
       <button class="card" type="button" data-id="${b.id}" aria-label="${esc(b.ko)} 디자인 보기">
         <div class="pal">${b.c.map(h => `<span style="background:${h}"></span>`).join('')}</div>
-        <div class="pv">${slide(b, '3분기 실적 요약', b.ko + ' 스타일')}</div>
+        <div class="pv">${slide(b, b.ko, '')}</div>
         <div class="body"><b>${esc(b.ko)}</b><small>${esc(b.en)}</small>
           <div class="mood"><span class="tag ${b.cat === '가상·예시' ? 'v' : ''}">${esc(b.cat)}</span>${b.mood.map(m => `<em>${esc(m)}</em>`).join('')}</div>
         </div>
       </button>`).join('') || '<p style="color:var(--ink-3)">조건에 맞는 브랜드가 없습니다.</p>';
+    fitLogos($('grid'));
   }
   $('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(c.dataset.id); });
 
@@ -229,7 +247,7 @@ ${pal}
       <div class="db">
         <div class="sec">
           <h3>슬라이드 미리보기</h3>
-          ${slide(b, '불량률 30% 줄인 3가지 방법', '공정 개선 결과 보고 · ' + b.ko + ' 스타일')}
+          ${slide(b, '불량률 30% 줄인 3가지 방법', '공정 개선 결과 보고 · ' + b.ko)}
           <h3>색 팔레트 <span style="font-weight:400">· 누르면 HEX 복사</span></h3>
           <div class="sws">${b.c.map((h, i) => `<button class="sw" type="button" data-hex="${h}"><div style="background:${h}"></div><span><b>${h}</b>${ROLES[i]}</span></button>`).join('')}</div>
           <h3>쓰는 규칙</h3>
@@ -259,6 +277,7 @@ ${pal}
       if (e.target.closest('[data-copyp]')) copy($('pText').textContent, '프롬프트를 복사했습니다');
     };
     dlg.showModal();
+    fitLogos(dlg);
     try { history.replaceState(null, '', '#' + id); } catch (e) {}
   }
   $('dlg').addEventListener('close', () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
